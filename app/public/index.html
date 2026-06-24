@@ -1,0 +1,30 @@
+<h1>Usuarios</h1>
+
+<input id="name">
+<button onclick="add()">Agregar</button>
+
+<ul id="list"></ul>
+
+<script>
+async function load() {
+  const res = await fetch("/users");
+  const data = await res.json();
+
+  document.getElementById("list").innerHTML =
+    data.map(u => `<li>${u.name}</li>`).join("");
+}
+
+async function add() {
+  const name = document.getElementById("name").value;
+
+  await fetch("/users", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name })
+  });
+
+  load();
+}
+
+load();
+</script>
